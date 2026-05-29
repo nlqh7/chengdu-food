@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <link type="text/css" rel="stylesheet" href="../css/css.css" />
+    <title>Food features</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/customize.js"></script>
+    <script>
+        $(document).ready(function(){
+            var savedBackground = localStorage.getItem('backgroundImage');
+            if (savedBackground) {
+                $('body').css('background-image', 'url(' + savedBackground + ')');
+            }
+            var savedFontSize = localStorage.getItem('fontSize');
+            if (savedFontSize) {
+                $('.wd p').css('font-size', savedFontSize);
+            }
+        });
+      </script>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="../images/logo.png" class="logo_img" /></div>
+        <div class="header">
+            <a href="index.html">Index</a>
+            <a href="history.html">Food history</a>
+            <a href="features.html">Food features</a>
+            <a href="snakegame.html">Snacks Game</a>
+            <a href="record.html">Login</a>
+            <a href="setting.html">Setting</a>
+        </div>
+        <div class="clear"></div>
+    </header>
+
+    <div id="clock" class="clock"></div>
+
+    <!--head-->
+    <div class="con">
+        <h2 class="Title"> Food features</h2>
+        <div class="wd">
+            <p>Among the Chinese people who are known for their love of good food, Sichuan has created a region particularly focused on the taste and enjoyment of food. As the saying goes, "Food in Guangzhou, eating in Chengdu," Chengdu has long been known as the "City of Snacks." It is famous for its variety of snacks and unique flavors, making it a standout in the garden of Sichuan's culinary culture. Chengdu snacks are not only popular in various counties (cities, districts) of Chengdu but can also be found in other parts of the country, from Beijing in the north to Shenzhen in the south, and even abroad. This shows the significant influence and widespread dissemination of Chengdu snacks.According to incomplete statistics, there are thousands of types of Chengdu snacks, with hundreds of common varieties. These snacks use a wide range of ingredients and various preparation methods. Grains, vegetables, meats, and tubers can all be used, and the cooking methods include steaming, boiling, frying, pan-frying, and making soups. </p>
+        </div>
+
+        <div class="wd title1">
+            <h2 class="Title a1">Distinctive Popular Consciousness</h2>
+            <p>A distinctive popular consciousness has become a representative feature of Chengdu's food culture. From wealthy officials to ordinary citizens, everyone loves to eat and cannot live without food. Chengdu snacks are affordable and delicious. For example, a Guokui (meat pie) costs three yuan, a portion of Dan Dan noodles or sour and spicy noodles costs five yuan, and a portion of steamed beef with rice flour costs ten yuan. With just a few dozen yuan, you can sample a variety of snacks, enjoying the fragrant and delicious flavors in a sea of culinary delights. This affordability and popularity make Chengdu snacks accessible to everyone, truly integrating them into the lives of Chengdu residents.<br>
+        </div>
+
+        <div class="wd">
+            <h2 class="Title a1">Obvious Brand Awareness</h2>
+            <p>Chengdu snacks have a clear brand awareness. For example, when eating Mapo tofu, people prefer Chen Mapo Tofu; for rabbit meat, they choose Erjie Rabbit Ding. Other well-known brands include Zhong Dumplings, Han Baozi, Lai Tangyuan, and Chuanbei Liangfen. Besides these local specialty brands, Chengdu snack vendors are constantly striving to create their own brands.Chengdu's food culture also has a strong competitive awareness. This is reflected not only in the quality and brand awareness mentioned above but also in the thoughtful and enthusiastic service. In Chengdu's highly competitive snack market, almost every vendor understands that honest business practices and enthusiastic service are the fundamental guarantees for standing firm. Although Chengdu has many "fly restaurants" (small, modest eateries), their small size and average environment do not hinder the enthusiastic service of the owners. These characteristics have contributed to the rapid development and growing influence of Chengdu snacks, attracting a large number of tourists and laying the foundation for the development of Chengdu's tourism industry.<br></p>
+        </div>
+
+    </div>
+    </div>
+    <!--foot-->
+    <footer id="footer_id">
+        <p>Sichuan Chengdu on the Tip of the Tongue</p>
+    </footer>
+</body>
+
+</html>

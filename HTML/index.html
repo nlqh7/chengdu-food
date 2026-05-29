@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../css/index.css">
+  <link type="text/css" rel="stylesheet" href="../css/css.css" />
+  <script src="../js/customize.js"></script>
+  <title>Sichuan Chengdu on the Tip of the Tongue</title>
+
+<script>
+  $(document).ready(function(){
+      var savedBackground = localStorage.getItem('backgroundImage');
+      if (savedBackground) {
+          $('body').css('background-image', 'url(' + savedBackground + ')');
+      }
+      var savedFontSize = localStorage.getItem('fontSize');
+      if (savedFontSize) {
+          $('body').css('font-size', savedFontSize);
+      }
+  });
+</script>
+</head>
+
+<body>
+  <!--head-->
+  <header>
+    <div class="logo"><img src="../images/logo.png" /></div>
+    <div class="header">
+      <a href="index.html">Index</a>
+      <a href="history.html">Food history</a>
+      <a href="features.html">Food features</a>
+      <a href="snakegame.html">Snacks Game</a>
+      <a href="record.html">Login</a>
+      <a href="setting.html">Setting</a>
+    </div>
+    <div class="clear"></div>
+  </header>
+
+  <div id="clock" class="clock"></div>
+
+  <div class="carousel">
+    <div class="carousel-images">
+      <img src="../images/banner.jpg" alt="Image 1" class="active">
+      <img src="../images/banner2.jpg" alt="Image 2">
+      <img src="../images/banner4.png" alt="Image 3">
+    </div>
+
+  </div>
+
+  <div class="con">
+    <div class="rt text">
+      <h2 class="Title">Sichuan Chengdu on the Tip of the Tongue</h2>
+      <p>Chengdu is a city of food, a paradise for food lovers. Snacks, Sichuan cuisine, and hot pot can be found in every street and alley of the city. Chengdu's Sichuan cuisine is primarily characterized by the delicate and refined Rong style. So, what are the must-try foods in Chengdu? What snacks should you definitely taste when visiting? Let's take a look at the top ten classic dishes of Chengdu and see how much you know about them.</p>
+      <p>
+        In the culinary world of the Chinese people, Sichuan has created a region particularly focused on the taste and enjoyment of food. As the saying goes, "Food in Guangzhou, eating in Chengdu," Chengdu has long been known as the "City of Snacks." It is famous for its variety of snacks and unique flavors, making it a standout in the garden of Sichuan's culinary culture. Chengdu snacks are not only popular in various counties (cities, districts) of Chengdu but can also be found in other parts of the country, from Beijing in the north to Shenzhen in the south, and even abroad. This shows the significant influence and widespread dissemination of Chengdu snacks.
+      </p>
+      <p>
+        According to incomplete statistics, there are thousands of types of Chengdu snacks, with hundreds of common varieties. These snacks use a wide range of ingredients and various preparation methods. Grains, vegetables, meats, and tubers can all be used, and the cooking methods include steaming, boiling, frying, pan-frying, and making soups. 
+      </p>
+      <p>
+        <h2 class="Title a1">Food example</h2>
+      </p>
+      <div class="example-images">
+
+        <img src="../images/9夫妻肺片.jpg">
+
+        <img src="../images/9甜水面.jpg">
+
+        <img src="../images/9钟水饺.jpg">
+      </div>
+      <div class="example">
+        <p>Fu qi fei pian</p>
+        <p>Tian Shui Mian</p>
+        <p>Zhong Shui Jiao</p>
+      </div>
+      <button id="showButton">Show Image</button>
+      <button id="hideButton">Hide Image</button>
+      <button id="toggleButton">Toggle Image</button>
+      <button id="fadeInButton">Fade In</button>
+      <button id="fadeOutButton">Fade Out</button>
+      <p>
+      <h2 class="Title a1">Top Ten Specialty Snacks in Chengdu</h2>
+      <table class="table" width="100%" border="0">
+        <tr>
+          <td width="20%">1、Fu qi fei pian</td>
+          <td width="25%">2、Long Chao Shou</td>
+          <td width="20%">3、Ma La Tu Tou</td>
+          <td width="50%">4、Chuan Chuan Xiang</td>
+        </tr>
+        <tr>
+          <td>5、Mao Cai</td>
+          <td>6、Dan Dan Mian</td>
+          <td>7、San Da Pao</td>
+          <td>8、Zhong Shui Jiao</td>
+        </tr>
+        <tr>
+          <td>9、Tian Shui Mian</td>
+          <td>10、Ma Po Dou Fu</td>
+        </tr>
+      </table>
+      </P>
+    </div>
+    <div class="lt pic"> <img src="../images/1.png" /> <img src="../images/2.jpg" /> <img src="../images/nine.jpg" /><img src="../images/five.jpg" /></div> 
+    <div class="clear"></div>
+  </div>
+  <!--foot-->
+ 
+  <footer>
+    <p>Sichuan Chengdu on the Tip of the Tongue</p>
+  </footer>
+</body>
+
+<script>
+  //rolling
+  let currentIndex = 0;
+  const images = document.querySelectorAll('.carousel-images img');
+  const totalImages = images.length;
+  let carouselInterval;
+
+  function showNextImage() {
+    images[currentIndex].classList.remove('active');
+    currentIndex = (currentIndex + 1) % totalImages;
+    images[currentIndex].classList.add('active');
+  }
+
+  function startAutoCarousel() {
+    carouselInterval = setInterval(showNextImage, 5000);  
+  }
+  startAutoCarousel()
+
+  $('.carousel-images img').click(function() {
+    showNextImage();
+    });
+
+  window.onload = startAutoCarousel;
+
+
+  //pictures slide fide
+	$(document).ready(function(){
+		$('#showButton').click(function(){
+			$('.example-images').show();
+		});
+		$('#hideButton').click(function(){
+			$('.example-images').hide();
+		});
+		$('#toggleButton').click(function(){
+			$('.example-images').toggle();
+		});
+		$('#fadeInButton').click(function(){
+			$('.example-images').fadeIn();
+		});
+		$('#fadeOutButton').click(function(){
+			$('.example-images').fadeOut();
+		});
+		$('#myImage').click(function(){
+			$(this).fadeTo('slow', 0.33);
+		});
+	});
+</script>
+
+</html>

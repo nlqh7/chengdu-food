@@ -1,0 +1,13 @@
+# IDE
+.vscode/
+.idea/
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude
+.claude/
+CLAUDE.md
+AGENTS.md

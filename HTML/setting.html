@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <meta charset="UTF-8">
+    <title>Settings</title>
+    <link rel="stylesheet" href="../css/css.css" />
+    <script src="../js/customize.js"></script>
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            justify-content: center;
+            align-items: center;
+            margin-top: 60px; 
+            margin-bottom: 220px;
+        }
+        .settings-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label, select, button {
+            display: block;
+            margin-bottom: 10px;
+        }
+        select {
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="../images/logo.png" /></div>
+        <div class="header">
+          <a href="index.html">Index</a>
+          <a href="history.html">Food history</a>
+          <a href="features.html">Food features</a>
+          <a href="snakegame.html">Snacks Game</a>
+          <a href="record.html">Login</a>
+          <a href="setting.html">Setting</a>
+        </div>
+        <div class="clear"></div>
+      </header>
+    
+      <div id="clock" class="clock"></div>
+
+    <div class="settings-container">
+        <h2 class="settings-title">Settings</h2>
+        <label for="background-select">Choose a background:</label>
+        <select id="background-select">
+            <option value="../images/body-bg1.jpg">Default</option>
+            <option value="../images/body-bg2.jpg">Greywhite</option>
+        </select>
+        <label for="font-size-select">Choose font size:</label>
+        <select id="font-size-select">
+            <option value=""></option>
+            <option value="60">60%</option>
+            <option value="70">70%</option>
+            <option value="80">80%</option>
+            <option value="90">90%</option>
+            <option value="100">100%</option>
+            <option value="130">130%</option>
+            <option value="150">150%</option>
+
+        </select>
+
+    </div>
+    <script>
+        $(document).ready(function(){
+            $('#background-select').change(function(){
+                var selectedBackground = $(this).val();
+                $('body').css('background-image', 'url(' + selectedBackground + ')');
+                localStorage.setItem('backgroundImage', selectedBackground); 
+            });
+            $('#font-size-select').change(function(){
+                var selectedSize = $(this).val() + '%';
+                $('body').css('font-size', selectedSize);
+                localStorage.setItem('fontSize', selectedSize); 
+            });
+
+            var savedBackground = localStorage.getItem('backgroundImage');
+            if (savedBackground) {
+                $('body').css('background-image', 'url(' + savedBackground + ')');
+            }
+            var savedFontSize = localStorage.getItem('fontSize');
+            if (savedFontSize) {
+                $('body').css('font-size', savedFontSize);
+            }
+        });
+    </script>
+
+<footer>
+    <p>Sichuan Chengdu on the Tip of the Tongue</p>
+  </footer>
+</body>
+</html>

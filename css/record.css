@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .container .box {
+    width: 900px;
+    height: 550px;
+    background: #fff;
+    border-radius: 4px;
+    position: relative;
+  }
+  .container .box .transtion-box {
+    position: absolute;
+    left: 0;
+    transition: 0.5s all ease-in-out;
+  }
+
+  .container .box .transtion-box .login-box,
+  .reg-box {
+    width: 640px;
+    height: 100%;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    padding: 50px 30px;
+  }
+  
+  .container .box .transtion-box h1 {
+    margin-bottom: 35px;
+  }
+  .container .box .transtion-box section {
+    display: flex;
+    flex-flow: inherit;
+    align-items: inherit;
+    width: 100%;
+    margin-bottom: 30px;
+  }
+  .container .box .transtion-box section label {
+    font-size: 14px;
+    color: #909399;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .container .box .transtion-box section input {
+    width: 50%;
+    outline: 0;
+    border: none;
+    font-size: 18px;
+    color: tomato;
+    text-align: center;
+    padding: 4px 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  }
+  .container .box .transtion-box section span {
+    color: rgb(80, 80, 77);
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 18px;
+  }
+  .container .box .transtion-box button {
+    width: 50%;
+    padding: 6px 0;
+    text-align: center;
+    border: 3px solid #d4af7a;
+    border-radius: 20px;
+    background: #d4af7a;
+    color: #fff;
+    font-size: 17px;
+    letter-spacing: 6px;
+    text-indent: 6px;
+    margin-bottom: 15px;
+    cursor: pointer;
+  }
+
+  .container .box .transferToReg {
+    width: 260px;
+    height: 100%;
+    background: linear-gradient(
+      to bottom right,
+      #7c1111 0%,
+      #b02222 50%,
+      #ed6890 100%
+    );
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    position: absolute;
+    left: 640px;
+    top: 0;
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    padding: 50px 0;
+    color: white;
+    transition: all 1s ease-in-out;
+  }
+  .container .box .transferToReg .title {
+    margin-bottom: 10px;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .container .box .transferToReg button {
+    margin-top: 260px;
+    width: 50%;
+    padding: 8px 0;
+    border-radius: 14px;
+    letter-spacing: 5px;
+    text-indent: 10px;
+    font-size: 18px;
+    color: #fff;
+    border: 3px solid #fff;
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .container .box .transferToReg button:hover {
+    border: 3px solid #206dfc;
+  }
+
+  .invalid{
+    background-color: #ffe6ed;
+  }
+
+  .valid{
+    background-color: rgb(239, 251, 255);
+  }
+  
+  .guestbook {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.guestbook h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.guestbook textarea {
+    width: 100%;
+    height: 100px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.guestbook button {
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #5cb85c;
+  color: white;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.guestbook button:hover {
+    background-color: #4cae4c;
+}
+
+.guestbook ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.guestbook li {
+    padding: 5px;
+    border-bottom: 1px solid #eee;
+}
+  

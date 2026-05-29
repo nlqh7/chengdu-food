@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <link type="text/css" rel="stylesheet" href="../css/css.css" />
+    <title>Food history</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../js/customize.js"></script>
+    <script>
+    $(document).ready(function(){
+        var savedBackground = localStorage.getItem('backgroundImage');
+        if (savedBackground) {
+            $('body').css('background-image', 'url(' + savedBackground + ')');
+        }
+        var savedFontSize = localStorage.getItem('fontSize');
+        if (savedFontSize) {
+            $('body').css('font-size', savedFontSize);
+        }
+    });
+    </script>
+</head>
+
+<body>
+    <!--head-->
+    <header>
+        <div class="logo"><img src="../images/logo.png" class="logo_image" /></div>
+        <div class="header">
+            <a href="index.html">Index</a>
+            <a href="history.html">Food history</a>
+            <a href="features.html">Food features</a>
+            <a href="snakegame.html">Snacks Game</a>
+            <a href="record.html">Login</a>
+            <a href="setting.html">Setting</a>
+        </div>
+        <div class="clear"></div>
+    </header>
+
+    <div id="clock" class="clock"></div>
+
+    <div class="con">
+        <div class="lt text">
+            <h2 class="Title">Food history
+                <button id="increase">Increase Text Size</button>
+                <button id="decrease">Decrease Text Size</button>
+            </h2>
+            <p>
+                Throughout history, Chengdu has experienced six major migrations and large-scale immigrations, leading to a fusion of various ethnic cultures. This blend brought diverse ingredients and cooking methods, enriching and flourishing Chengdu's culinary culture through exchange and innovation. The city attracts top chefs from across the country, boasts the finest restaurants, and is home to numerous food critics. The convergence of culinary talents and cultural interactions has significantly contributed to the development of Chengdu's food culture. Besides the thriving local Sichuan cuisine, the city also showcases a variety of regional and international cuisines.
+            </p>
+            <p>
+                Chengdu is located in the southwestern region of China, spanning the Western Sichuan Plateau and the central Sichuan hills. The western part of Chengdu is higher in elevation, while the central and southern parts are lower. Chengdu borders Deyang and Ziyang to the east, Meishan to the south, and Ya'an and Aba to the west. The city stretches 192 km from east to west and 166 km from north to south, covering an area of 12,390 square kilometers. Known as "Rong" and nicknamed "Rongcheng," Chengdu was officially designated a sub-provincial city by the State Council on February 25, 1994. It is one of China's top ten cities, the economic core of the western region, and the most attractive inland city for investment and employment. Chengdu is the first city in Asia to be named an international "City of Gastronomy" and, along with Dalian, is recognized as one of China's best tourist cities.
+            </p>
+            <span id="ellipsis">...</span>
+            <p id="text1">
+            </p>
+            <p id="text2">
+            </p>
+            <p id="text3">
+            </p>
+            <span id="fold">Fold</span>
+        </div>
+        <div class="rt pic">
+            <img src="../images/1.png" class="image2" /> <img src="../images/2.jpg" class="image1" />
+        </div>
+        <div class="clear"></div>
+    </div>
+    <p class="photo-instruction">If you want to known more about Chengdu's history, Please click the ellipsis!</p>
+    <!--foot-->
+    <footer id="footer_id">
+        <p>Sichuan Chengdu on the Tip of the Tongue</p>
+    </footer>
+</body>
+
+</html>

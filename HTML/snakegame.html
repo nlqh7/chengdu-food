@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Match the Snacks Game</title>
+    <link type="text/css" rel="stylesheet" href="../css/css.css" />
+    <link type="text/css" rel="stylesheet" href="../css/snacks.css" />
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="../js/customize.js"></script>
+    <script>
+        $(function() {
+          $('.snack').draggable({
+            helper: 'clone', 
+            revert: 'invalid', 
+            start: function(event, ui) {
+              $(this).hide(); 
+            },
+            stop: function() {
+              $(this).show(); 
+            }
+          });
+      
+          $('.option').droppable({
+            accept: '.snack',
+            drop: function(event, ui) {
+              var droppedSnack = ui.draggable;
+              var id = droppedSnack.data('name');
+              var correctId = this.id;
+      
+              if (correctId === id) {
+                $(this).addClass('correct');
+                $(this).removeClass('incorrect');
+                droppedSnack.draggable('disable'); 
+                droppedSnack.appendTo(this); 
+                $('img', this).show(); 
+              } else {
+                $(this).addClass('incorrect');
+                setTimeout(function() {
+                  $(this).removeClass('incorrect');
+                }, 1000); 
+              }
+            }
+          });
+          $('.snack img').click(function() {
+      var img = $(this);
+      var isZoomed = img.hasClass('zoomed');
+      if (isZoomed) {
+        img.removeClass('zoomed').css({
+          width: '170px',
+          height: '140px'
+        });
+      } else {
+        img.addClass('zoomed').css({
+          width: '240px',
+          height: '240px'
+        });
+      }
+    });
+  });
+       
+    $(document).ready(function(){
+        var savedBackground = localStorage.getItem('backgroundImage');
+        if (savedBackground) {
+            $('body').css('background-image', 'url(' + savedBackground + ')');
+        }
+        var savedFontSize = localStorage.getItem('fontSize');
+        if (savedFontSize) {
+            $('body').css('font-size', savedFontSize);
+        }
+    });
+      </script>
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="../images/logo.png" class="logo_img" /></div>
+        <div class="header">
+            <a href="index.html">Index</a>
+            <a href="history.html">Food history</a>
+            <a href="features.html">Food features</a>
+            <a href="snakegame.html">Snacks Game</a>
+            <a href="record.html">Login</a>
+            <a href="setting.html">Setting</a>
+        </div>
+        <div class="clear"></div>
+    </header>
+
+    <div id="clock" class="clock"></div>
+
+    <p class="photo-instruction">If you want to make the photo bigger, Please click the photo!</p>
+    <div class="snack-game">
+        <div class="snacks">
+          <div class="snack" data-name="Chuan Chuan Xiang">
+            <img src="../images/9串串香.jpg">
+          </div>
+          <div class="snack" data-name="long-chao-shou">
+            <img src="../images/9龙抄手.png" alt="Long Chao Shou">
+          </div>
+          <div class="snack" data-name="fuqi-fei-pian">
+            <img src="../images/9夫妻肺片.jpg" alt="Fu qi fei pian">
+          </div>
+          <div class="snack" data-name="Ma La Tu Tou">
+            <img src="../images/9麻辣兔头.jpg" >
+          </div>
+          <div class="snack" data-name="Ma Po Dou Fu">
+            <img src="../images/9麻婆豆腐.jpg">
+          </div>
+          <div class="snack" data-name="Dan Dan Mian">
+            <img src="../images/9担担面.jpg">
+          </div>
+          <div class="snack" data-name="San Da Pao">
+            <img src="../images/9三大炮.jpg">
+          </div>
+          <div class="snack" data-name="Mao Cai">
+            <img src="../images/9冒菜.jpg">
+          </div>
+          <div class="snack" data-name="Tian Shui Mian">
+            <img src="../images/9甜水面.jpg">
+          </div>
+          <div class="snack" data-name="Zhong Shui Jiao">
+            <img src="../images/9钟水饺.jpg">
+          </div>
+        </div>
+        <p class="photo-instruction"> If you want to make photo smaller, Please click the photo again!</p>
+        <div class="options">
+          <div class="option" id="fuqi-fei-pian">Fu qi fei pian</div>
+          <div class="option" id="long-chao-shou">Long Chao Shou</div>
+          <div class="option" id="Ma La Tu Tou">Ma La Tu Tou</div>
+          <div class="option" id="Chuan Chuan Xiang">Chuan Chuan Xiang</div>
+          <div class="option" id="Mao Cai">Mao Cai</div>
+          <div class="option" id="Dan Dan Mian">Dan Dan Mian</div>
+          <div class="option" id="San Da Pao">San Da Pao</div>
+          <div class="option" id="Zhong Shui Jiao">Zhong Shui Jiao</div>
+          <div class="option" id="Tian Shui Mian">Tian Shui Mian</div>
+          <div class="option" id="Ma Po Dou Fu">Ma Po Dou Fu</div>
+        </div>
+      </div>
+      <footer id="footer_id">
+        <p>Sichuan Chengdu on the Tip of the Tongue</p>
+    </footer>
+</body>
+</html>
